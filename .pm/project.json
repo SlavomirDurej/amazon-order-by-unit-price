@@ -2,7 +2,10 @@
   "$schema": "pm-manifest-v1",
   "name": "amazon-order-by-unit-price",
   "description": "Chrome extension (MV3) that adds 'Price per unit: Low to high' to Amazon's search sort dropdown and reorders results by unit price, converting or calculating it when Amazon doesn't show one.",
-  "tags": ["personal", "chrome-extension"],
+  "tags": [
+    "personal",
+    "chrome-extension"
+  ],
   "status": "active",
   "focus": "Load unpacked in Chrome and check on live Amazon search pages",
   "run": [
@@ -34,15 +37,38 @@
   },
   "services": [],
   "databases": [],
+  "git": {
+    "remote": "https://github.com/SlavomirDurej/amazon-order-by-unit-price.git"
+  },
   "docs": [
-    { "path": "README.md", "type": "master", "title": "README: install, how it works, develop" },
-    { "path": "docs/planning/ROADMAP.md", "type": "planning", "title": "Roadmap" }
+    {
+      "path": "README.md",
+      "type": "master",
+      "title": "README: install, how it works, develop"
+    },
+    {
+      "path": "docs/planning/ROADMAP.md",
+      "type": "planning",
+      "title": "Roadmap"
+    }
   ],
   "links": [
-    { "title": "Chrome extensions page", "url": "chrome://extensions" },
-    { "title": "Chrome Web Store developer dashboard", "url": "https://chrome.google.com/webstore/devconsole" }
+    {
+      "title": "GitHub repo",
+      "url": "https://github.com/SlavomirDurej/amazon-order-by-unit-price"
+    },
+    {
+      "title": "Chrome extensions page",
+      "url": "chrome://extensions"
+    },
+    {
+      "title": "Chrome Web Store developer dashboard",
+      "url": "https://chrome.google.com/webstore/devconsole"
+    }
   ],
-  "ports": [8765],
+  "ports": [
+    8765
+  ],
   "planning": {
     "dir": "docs/planning"
   },
