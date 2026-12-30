@@ -2,40 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Small promo tile 440x280</title>
-<link rel="stylesheet" href="../../src/content.css">
+<title>Promo tiles</title>
+<!-- ?size=small (440x280) or ?size=marquee (1400x560). The icon's stacked price tags, cheapest first. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Schibsted+Grotesk:wght@700;800;900&display=block">
 <style>
   * { box-sizing: border-box; }
-  html, body { margin: 0; width: 440px; height: 280px; overflow: hidden; }
-  body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
-    color: #fff; padding: 30px 30px 0;
-  }
-  .top { display: flex; align-items: center; gap: 14px; }
-  .top img { width: 64px; height: 64px; margin: -8px; }
-  h1 { margin: 0; font-size: 25px; line-height: 1.1; letter-spacing: -0.3px; }
-  p { margin: 14px 0 18px; font-size: 16px; color: #ccfbf1; line-height: 1.35; }
-  .badges { display: flex; flex-direction: column; gap: 7px; width: 300px; }
-  .ppu-badge { margin: 0; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+  html, body { margin: 0; overflow: hidden; }
+  body { position: relative; background: #0a6b49; color: #fff; font-family: "Schibsted Grotesk", "Segoe UI", sans-serif; }
+  h1 { position: absolute; margin: 0; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  h1 span { font-weight: 700; color: #a9dcc2; }
+  p { position: absolute; margin: 0; font: 500 27px/1.36 Figtree, "Segoe UI", sans-serif; color: #c9ecda; }
+  .t { position: absolute; filter: drop-shadow(0 3px 5px rgba(2,40,26,.28)); }
+  .t b { position: absolute; top: 0; height: 100%; display: flex; align-items: center; color: #053d2a; font-weight: 900; letter-spacing: -.03em; white-space: nowrap; }
+  .t b i { font: 600 .56em Figtree, "Segoe UI", sans-serif; letter-spacing: 0; margin-left: .4em; opacity: .78; position: relative; top: .1em; }
+  .t .pack { position: absolute; }
 </style>
 </head>
 <body>
-  <div class="top"><img src="icon.svg" alt=""><h1>Unit Price Sorter<br>for Amazon</h1></div>
-  <p>Sort search results by what you really pay per item, gram or ml.</p>
-  <div class="badges">
-    <div class="ppu-badge" data-source="amazon"><strong>£0.02 / count</strong></div>
-    <div class="ppu-badge" data-source="calculated" id="calc"><strong>£0.16 / count</strong></div>
-  </div>
-  <script src="../../src/unitprice.js"></script>
-  <script>
-    // Reuse the extension's info icon markup.
-    const ns = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(ns, 'svg');
-    svg.setAttribute('viewBox', '0 0 16 16'); svg.setAttribute('width', '15'); svg.setAttribute('height', '15');
-    svg.setAttribute('class', 'ppu-icon');
-    svg.innerHTML = '<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="4.75" r="1" fill="currentColor"/><rect x="7.25" y="6.75" width="1.5" height="5" rx="0.75" fill="currentColor"/>';
-    document.getElementById('calc').prepend(svg);
-  </script>
+<script src="art.js"></script>
+<script>
+  const A = window.ART, big = new URLSearchParams(location.search).get('size') === 'marquee';
+  // Each product stands on its own unit price; the steps run cheapest to dearest.
+  const PACKS = [
+    A.pouch({ c: '#e8741e', a: '#ffd76a', ink: '#6b2c00', brand: 'Brightday', name: ['Vitamin', 'D3 + K2'], qty: '400', unit: 'TABLETS' }),
+    A.bottle({ c: '#4b2e83', a: '#d8c7ff', ink: '#35196b', brand: 'Tallis', name: ['Vitamin', 'K2 100'], qty: '120', unit: 'CAPSULES', lid: '#f1eef8' }),
+    A.bottle({ c: '#f4f5f3', a: '#2f7d4f', ink: '#fff', text: '#1d5a37', brand: 'Orrin', name: ['Vitamin', 'K2 600'], qty: '90', unit: 'CAPSULES', lid: '#2f7d4f' }),
+  ];
+  const step = (i, x, y, w, h, packH, inset) => {
+    const pack = packH ? PACKS[i].replace('class="pack"', `class="pack" style="height:${packH}px;right:${inset}px;bottom:${h - packH * .05}px"`) : '';
+    return `<div class="t" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${pack}${A.tag(w, h, i ? '#fff' : '#ffdb47', '#0a6b49')}<b style="left:${h * .8}px;font-size:${h * .6}px">${['£0.02', '£0.07', '£0.16'][i]}<i>/ count</i></b></div>`;
+  };
+  if (big) {
+    document.body.style.cssText = 'width:1400px;height:560px';
+    document.body.innerHTML = `<h1 style="left:80px;top:136px;font-size:84px">Unit Price<br>Sorter <span>for<br>Amazon</span></h1>
+      <p style="left:83px;top:412px;width:470px">Cheapest per item, gram or ml first.</p>` +
+      step(0, 620, 212, 400, 88, 200, 6) + step(1, 620, 324, 572, 88, 212, 6) + step(2, 620, 436, 744, 88, 212, 6);
+  } else {
+    document.body.style.cssText = 'width:440px;height:280px';
+    document.body.innerHTML = `<h1 style="left:26px;top:24px;font-size:34px">Unit Price Sorter<br><span>for Amazon</span></h1>` +
+      step(0, 26, 118, 192, 40, 0, 0) + step(1, 26, 167, 284, 40, 98, 4) + step(2, 26, 216, 388, 40, 124, 2);
+  }
+</script>
 </body>
 </html>

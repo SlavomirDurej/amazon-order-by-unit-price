@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Unit Price Sorter for Amazon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sort Amazon search results by price per unit. Adds the option to the Sort by menu and fills in missing unit prices.",
   "icons": {
     "16": "icons/icon16.png",

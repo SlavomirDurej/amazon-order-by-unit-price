@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- Pixel-aligned small icon: no padding, no gradients. -->
+  <rect width="16" height="16" rx="3.500" fill="#0A6B49"/>
+  <g transform="translate(0 0)">
+  <path d="M4 2 H9 V5 H4 L2.500 3.5 Z" fill="#FFDB47"/>
+  <path d="M4 6 H11 V9 H4 L2.500 7.5 Z" fill="#fff"/>
+  <path d="M4 10 H14 V13 H4 L2.500 11.5 Z" fill="#fff"/>
+  </g>
+</svg>

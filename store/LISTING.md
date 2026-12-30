@@ -11,6 +11,7 @@ Images are regenerated with `npm run assets`; the upload zip with `npm run build
 | Store icon 128×128 | `icons/icon128.png` |
 | Screenshots 1280×800 (upload in this order) | `store/screenshots/screenshot-1.png` … `screenshot-4.png` |
 | Small promo tile 440×280 | `store/promo/small-promo-440x280.png` |
+| Marquee promo tile 1400×560 (optional) | `store/promo/marquee-promo-1400x560.png` |
 
 ## Store listing tab
 
@@ -84,5 +85,5 @@ Certify all three:
 - [ ] Developer account registered (one-time US$5 fee) and contact email verified
 - [ ] `npm test` passes, `npm run build` run after the last change, version bumped in `manifest.json` for updates
 - [ ] Zip loaded unpacked once more and checked on a live Amazon search
-- [ ] Icon, 4 screenshots and promo tile uploaded
+- [ ] Icon, 4 screenshots and both promo tiles uploaded
 - [ ] Privacy URL opens publicly (repo is public)

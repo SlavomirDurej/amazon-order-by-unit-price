@@ -13,7 +13,7 @@ dropdown. Pick it and the products on the page are reordered instantly by £/cou
 ![No tracking](https://img.shields.io/badge/data%20collected-none-brightgreen)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
 
-![Sorted results with unit-price badges](store/screenshots/screenshot-2.png)
+![The Price per unit option in the Sort by menu, with sorted results](store/screenshots/screenshot-1.png)
 
 ---
 
