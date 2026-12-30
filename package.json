@@ -5,6 +5,7 @@
   "description": "Chrome extension: sort Amazon search results by price per unit",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "assets": "node scripts/render-store-assets.mjs"
   }
 }

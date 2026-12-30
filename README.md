@@ -1,3 +1,5 @@
+<img src="icons/icon128.png" width="96" align="right" alt="">
+
 # Unit Price Sorter for Amazon
 
 **Sort Amazon search results by price per unit — the number that actually tells you what's cheaper.**
@@ -10,6 +12,8 @@ dropdown. Pick it and the products on the page are reordered instantly by £/cou
 ![No permissions](https://img.shields.io/badge/permissions-none-brightgreen)
 ![No tracking](https://img.shields.io/badge/data%20collected-none-brightgreen)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-blue)
+
+![Sorted results with unit-price badges](store/screenshots/screenshot-2.png)
 
 ---
 
@@ -46,7 +50,7 @@ can't sort by it, some products don't show one, and others show it in a differen
 
 ## Privacy
 
-The extension runs only on Amazon search-result pages and only reads the page you're already
+See the full [privacy policy](PRIVACY.md). In short: the extension runs only on Amazon search-result pages and only reads the page you're already
 looking at. It requests **no permissions**, makes **no network requests**, and collects, stores or
 sends **no data**. (The one thing it keeps is a per-tab flag in `sessionStorage` so the sort survives
 paging.)
@@ -67,7 +71,7 @@ Works in Chrome, Edge, Brave and other Chromium browsers.
 
 ### Chrome Web Store
 
-Coming soon.
+Coming soon. The listing package (icons, screenshots, promo tile, listing text) is in [`store/`](store/LISTING.md).
 
 ## Development
 
@@ -76,7 +80,8 @@ No build step and no dependencies — plain JavaScript loaded as content scripts
 | Command | What it does |
 | --- | --- |
 | `npm test` | Unit tests for parsing and conversion, using Node's built-in test runner (Node 18+) |
-| `npm run build` | Zips `manifest.json` + `src/` into `dist/` for the Chrome Web Store |
+| `npm run build` | Zips `manifest.json`, `icons/` and `src/` into `dist/` for the Chrome Web Store |
+| `npm run assets` | Re-renders the icons, 1280×800 store screenshots and promo tile with headless Chrome (needs Python + Pillow) |
 | `python -m http.server 8765 --bind 127.0.0.1` | Then open <http://127.0.0.1:8765/test/fixture.html>: an offline copy of Amazon's results markup with a stand-in dropdown, for trying changes without Amazon |
 
 ```
@@ -86,7 +91,11 @@ src/content.js         page side: reads result cards, hooks the sort dropdown, s
 src/content.css        badge and tooltip styles
 test/unitprice.test.js unit tests
 test/fixture.html      offline test page
+icons/                 extension icons (16, 32, 48, 128)
+store/                 Web Store listing text, screenshots, promo tile and their source pages
 scripts/build.mjs      packaging
+scripts/render-store-assets.mjs  renders icons and store images
+PRIVACY.md             privacy policy (linked from the store listing)
 ```
 
 Debugging on a live page: in the DevTools console, `__ppu.collect()` lists what was read from each
@@ -103,7 +112,6 @@ Bug reports with a screenshot of the affected result card are very welcome.
 ## Roadmap
 
 - Choose the comparison unit yourself (auto / count / 100 g / kg / 100 ml / l).
-- Sort across several result pages at once.
 - Read pack size from size variants when the title doesn't include it.
 
 ## Disclaimer

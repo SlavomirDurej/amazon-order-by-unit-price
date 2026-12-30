@@ -7,7 +7,7 @@
     "chrome-extension"
   ],
   "status": "active",
-  "focus": "Load unpacked in Chrome and check on live Amazon search pages",
+  "focus": "Submit to the Chrome Web Store: package in store/, steps in store/LISTING.md",
   "run": [
     {
       "name": "Unit tests",
@@ -24,6 +24,11 @@
       "name": "Build zip",
       "command": "npm run build",
       "description": "Packages manifest.json + src/ into dist/ for the Chrome Web Store"
+    },
+    {
+      "name": "Render store assets",
+      "command": "npm run assets",
+      "description": "Re-renders icons, 1280x800 Web Store screenshots and the promo tile with headless Chrome"
     }
   ],
   "deploy": [],
@@ -50,6 +55,16 @@
       "path": "docs/planning/ROADMAP.md",
       "type": "planning",
       "title": "Roadmap"
+    },
+    {
+      "path": "store/LISTING.md",
+      "type": "other",
+      "title": "Chrome Web Store listing"
+    },
+    {
+      "path": "PRIVACY.md",
+      "type": "other",
+      "title": "Privacy policy"
     }
   ],
   "links": [
@@ -74,7 +89,10 @@
   },
   "assets": {
     "dirs": [
-      "docs/assets"
+      "docs/assets",
+      "store/screenshots",
+      "store/promo",
+      "icons"
     ]
   }
 }

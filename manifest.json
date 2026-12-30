@@ -2,7 +2,14 @@
   "manifest_version": 3,
   "name": "Unit Price Sorter for Amazon",
   "version": "0.1.0",
-  "description": "Adds 'Price per unit: Low to high' to Amazon's sort dropdown and sorts search results by unit price, calculating it when Amazon doesn't show one.",
+  "description": "Sort Amazon search results by price per unit. Adds the option to the Sort by menu and fills in missing unit prices.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "homepage_url": "https://github.com/SlavomirDurej/amazon-order-by-unit-price",
   "content_scripts": [
     {
       "matches": [
@@ -28,9 +35,18 @@
         "*://*.amazon.sa/*",
         "*://*.amazon.com.tr/*"
       ],
-      "include_globs": ["*://*/s?*", "*://*/s/*", "*://*/s"],
-      "js": ["src/unitprice.js", "src/content.js"],
-      "css": ["src/content.css"],
+      "include_globs": [
+        "*://*/s?*",
+        "*://*/s/*",
+        "*://*/s"
+      ],
+      "js": [
+        "src/unitprice.js",
+        "src/content.js"
+      ],
+      "css": [
+        "src/content.css"
+      ],
       "run_at": "document_idle"
     }
   ]

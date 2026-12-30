@@ -1,4 +1,4 @@
-// Packages the extension into dist/<name>-<version>.zip for the Chrome Web Store
+// Packages the extension (manifest.json, icons/, src/) into dist/<name>-<version>.zip for the Chrome Web Store
 // (or for drag-and-drop install). Uses the tar that ships with Windows 10+ (bsdtar),
 // which can write zip files; no npm dependencies.
 import { execFileSync } from 'node:child_process';
@@ -16,8 +16,8 @@ if (existsSync(out)) rmSync(out);
 const sysTar = 'C:\\Windows\\System32\\tar.exe';
 const tar = process.platform === 'win32' && existsSync(sysTar) ? sysTar : 'tar';
 const args = process.platform === 'win32' || tar === sysTar
-  ? ['-a', '-c', '-f', out, 'manifest.json', 'src']
-  : ['--format=zip', '-c', '-f', out, 'manifest.json', 'src'];
+  ? ['-a', '-c', '-f', out, 'manifest.json', 'icons', 'src']
+  : ['--format=zip', '-c', '-f', out, 'manifest.json', 'icons', 'src'];
 
 execFileSync(tar, args, { cwd: root, stdio: 'inherit' });
 console.log('Built ' + out);

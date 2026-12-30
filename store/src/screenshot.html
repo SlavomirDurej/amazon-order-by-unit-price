@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store screenshot</title>
+<!-- 1280x800 Chrome Web Store screenshot. ?shot=1..4 picks the scene.
+     Mock results page with fictional brands and no Amazon branding; the real
+     extension code (src/) runs on it. Rendered by scripts/render-store-assets.mjs. -->
+<link rel="stylesheet" href="../../src/content.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Amazon Ember", Arial, sans-serif;
+    background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+    color: #0f1111;
+    position: relative;
+  }
+  .caption { position: absolute; left: 64px; top: 40px; right: 64px; color: #fff; display: flex; align-items: center; gap: 22px; }
+  .caption img { width: 72px; height: 72px; flex: none; }
+  .caption h1 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+  .caption p { margin: 6px 0 0; font-size: 20px; color: #ccfbf1; }
+  .window {
+    position: absolute; left: 64px; right: 64px; top: 168px; height: 700px;
+    background: #fff; border-radius: 12px 12px 0 0; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.35);
+  }
+  .chrome { height: 34px; background: #e8eaed; display: flex; align-items: center; padding: 0 14px; gap: 7px; }
+  .chrome i { width: 11px; height: 11px; border-radius: 50%; background: #c4c7cc; display: block; }
+  .chrome .url { margin-left: 18px; flex: 1; height: 22px; border-radius: 11px; background: #fff; font-size: 12px; color: #5f6368; line-height: 22px; padding-left: 12px; }
+  .shopbar { height: 50px; background: #1f2937; display: flex; align-items: center; padding: 0 18px; gap: 14px; }
+  .shopbar .search { flex: 1; max-width: 640px; height: 34px; border-radius: 6px; background: #fff; font-size: 15px; line-height: 34px; padding-left: 12px; color: #333; }
+  .shopbar .search::after { content: ""; }
+  .shopbar .btn { width: 44px; height: 34px; border-radius: 0 6px 6px 0; background: #94a3b8; margin-left: -18px; }
+  .infobar { display: flex; justify-content: space-between; align-items: center; padding: 10px 22px; border-bottom: 1px solid #e3e6e6; font-size: 14px; position: relative; }
+  .infobar b { color: #c45500; }
+  .a-dropdown-container { position: relative; }
+  .a-button-dropdown { display: inline-block; background: #f0f2f2; border: 1px solid #d5d9d9; border-radius: 8px; padding: 5px 30px 5px 10px; font-size: 13px; box-shadow: 0 2px 5px rgba(15,17,17,.15); cursor: pointer; position: relative; }
+  .a-button-dropdown::after { content: ""; position: absolute; right: 11px; top: 11px; border: 5px solid transparent; border-top-color: #555; }
+  .a-dropdown-label { color: #565959; }
+  #s-result-sort-select { display: none; }
+  .a-popover { position: absolute; background: #fff; border: 1px solid #d5d9d9; border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.2); z-index: 10; min-width: 230px; }
+  .a-popover ul { list-style: none; margin: 0; padding: 6px 0; }
+  .a-popover a { display: block; padding: 6px 14px; color: #0f1111; text-decoration: none; font-size: 14px; border-left: 3px solid transparent; }
+  .a-popover a.a-active { background: #edfdff; border-left-color: #007185; }
+  .a-popover .ppu-dropdown-item a { font-weight: 600; }
+  .a-popover .ppu-dropdown-item a.hover { background: #ccfbf1; border-left-color: #0f766e; }
+  .s-main-slot { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; padding: 14px 22px; }
+  .card { border: 1px solid #e3e6e6; border-radius: 8px; padding: 10px 12px 12px; display: flex; flex-direction: column; }
+  .card .img { height: 118px; display: flex; align-items: center; justify-content: center; background: #f7f8f8; border-radius: 6px; margin-bottom: 8px; }
+  .card h2 { font-size: 14px; font-weight: 400; line-height: 19px; margin: 0 0 4px; height: 57px; overflow: hidden; }
+  .stars { color: #de7921; font-size: 13px; margin-bottom: 4px; }
+  .stars span { color: #007185; }
+  .price-row { font-size: 13px; color: #565959; min-height: 28px; }
+  .a-price[data-a-size="xl"] { font-size: 22px; color: #0f1111; }
+  .a-price[data-a-size="xl"] sup { font-size: 12px; vertical-align: top; position: relative; top: 3px; }
+  .a-offscreen { position: absolute; left: -9999px; }
+  .rrp .a-text-price [aria-hidden] { text-decoration: line-through; }
+  .prime { font-size: 12px; color: #565959; margin-top: 6px; }
+  .prime b { color: #1a98ff; font-style: italic; }
+  .chrome, .shopbar { position: relative; z-index: 2; }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(transparent, rgba(255,255,255,.95)); }
+</style>
+</head>
+<body>
+<div class="caption">
+  <img src="icon.svg" alt="">
+  <div><h1 id="h1"></h1><p id="sub"></p></div>
+</div>
+
+<div class="window">
+  <div class="chrome"><i></i><i></i><i></i><div class="url">Search results · vitamin k2</div></div>
+  <div class="shopbar"><div class="search">vitamin k2</div><div class="btn"></div></div>
+  <div id="search" class="page">
+    <div class="infobar">
+      <div>1-48 of over 2,000 results for <b>"vitamin k2"</b></div>
+      <form id="sort-form" onsubmit="return false">
+        <span class="a-dropdown-container">
+          <select name="s" id="s-result-sort-select">
+            <option value="relevanceblender" selected>Featured</option>
+            <option value="price-asc-rank">Price: Low to high</option>
+            <option value="price-desc-rank">Price: High to low</option>
+            <option value="review-rank">Avg. Customer review</option>
+            <option value="date-desc-rank">Newest arrivals</option>
+            <option value="exact-aware-popularity-rank">Best Sellers</option>
+          </select>
+          <span class="a-button a-button-dropdown" id="a-autoid-0"><span class="a-button-text" id="sort-button"><span class="a-dropdown-label">Sort by:</span> <span class="a-dropdown-prompt">Featured</span></span></span>
+        </span>
+      </form>
+    </div>
+    <div class="s-main-slot s-result-list" id="slot"></div>
+  </div>
+  <div class="fade"></div>
+</div>
+
+<script>
+  const SHOTS = {
+    1: ['Sort by price per unit', 'Adds a new option to the Sort by menu you already use.'],
+    2: ['See what you really pay per item', 'Every product gets a comparable unit price. Cheapest per tablet, gram or ml comes first.'],
+    3: ['Missing unit price? Worked out for you', 'Calculated from the price and the pack size in the title. Hover to see how.'],
+    4: ['Flags what can\u2019t be compared', 'Products priced in a different unit are marked and listed after the rest.'],
+  };
+  const shot = +(new URLSearchParams(location.search).get('shot') || 2);
+  document.getElementById('h1').textContent = SHOTS[shot][0];
+  document.getElementById('sub').textContent = SHOTS[shot][1];
+
+  // Fictional products. unit: [price, unit text] as the shop shows it, or null.
+  const P = [
+    { asin: 'P1', title: 'Northleaf Vitamin K2 MK-7 200mcg, 1 Year Supply, 365 Vegan Tablets', price: '12.95', unit: ['0.04', 'count'], stars: '4.8', n: '3,214', c: ['#1e293b', '#f59e0b'] },
+    { asin: 'P2', title: 'Halden Vitamin K2 MK7 700mcg, 90 Vegan Capsules, High Strength', price: '14.28', unit: ['158.67', 'kg'], stars: '4.7', n: '512', c: ['#1e3a8a', '#e2e8f0'] },
+    { asin: 'P3', title: 'Vitalis K2 MK-7 200\u00b5g, 365 Tablets, One a Day', price: '9.99', unit: ['0.03', 'count'], rrp: '16.99', stars: '4.6', n: '8,901', c: ['#7c2d12', '#fde68a'] },
+    { asin: 'P4', title: 'PureRoot Vitamin K2 600mcg, 90 Capsules, Fermented Natto', price: '16.60', unit: null, stars: '4.6', n: '2,804', c: ['#365314', '#bef264'] },
+    { asin: 'P5', title: 'Oakfield Creatine Monohydrate Powder, 315g (90 Servings)', price: '9.99', unit: ['3.17', '100 g'], stars: '4.6', n: '6,630', c: ['#3f6212', '#ecfccb'] },
+    { asin: 'P6', title: 'Brightday Vitamin D3 4000IU & K2 100mcg, 400 Vegetarian Tablets', price: '9.95', unit: ['0.02', 'count'], stars: '4.7', n: '2,950', c: ['#9a3412', '#fed7aa'] },
+    { asin: 'P7', title: 'Meridian Vitamin K2 MK-7 200mcg, 365 Vegetarian Tablets', price: '9.99', unit: ['2.74', '100 count'], stars: '4.6', n: '3,312', c: ['#0c4a6e', '#bae6fd'] },
+    { asin: 'P8', title: 'Sunny Gummies Vitamin K2 + D3, 60 Gummies, Berry Flavour', price: '11.99', unit: null, stars: '4.4', n: '1,067', c: ['#831843', '#fbcfe8'] },
+  ];
+
+  function bottle(c) {
+    return '<svg width="70" height="100" viewBox="0 0 70 100"><rect x="20" y="2" width="30" height="14" rx="3" fill="#334155"/>' +
+      '<rect x="8" y="14" width="54" height="84" rx="12" fill="' + c[0] + '"/>' +
+      '<rect x="8" y="38" width="54" height="36" fill="' + c[1] + '"/>' +
+      '<text x="35" y="62" text-anchor="middle" font-family="Arial" font-weight="700" font-size="17" fill="' + c[0] + '">K2</text></svg>';
+  }
+  function priceHtml(v) {
+    const [w, f] = v.split('.');
+    return '<span class="a-price" data-a-size="xl"><span class="a-offscreen">\u00a3' + v + '</span><span aria-hidden="true"><sup>\u00a3</sup>' + w + '<sup>' + f + '</sup></span></span>';
+  }
+  const slot = document.getElementById('slot');
+  for (const p of P) {
+    const unit = p.unit ? ' <span class="a-size-base a-color-secondary">(<span class="a-price a-text-price"><span class="a-offscreen">\u00a3' + p.unit[0] + '</span><span aria-hidden="true">\u00a3' + p.unit[0] + '</span></span>/' + p.unit[1] + ')</span>' : '';
+    const rrp = p.rrp ? ' <span class="rrp">RRP: <span class="a-price a-text-price"><span class="a-offscreen">\u00a3' + p.rrp + '</span><span aria-hidden="true">\u00a3' + p.rrp + '</span></span></span>' : '';
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.dataset.asin = p.asin;
+    el.dataset.componentType = 's-search-result';
+    el.innerHTML = '<div class="img">' + bottle(p.c) + '</div>' +
+      '<div data-cy="title-recipe"><h2>' + p.title + '</h2></div>' +
+      '<div class="stars">\u2605\u2605\u2605\u2605\u2606 ' + p.stars + ' <span>(' + p.n + ')</span></div>' +
+      '<div data-cy="price-recipe" class="price-row">' + priceHtml(p.price) + unit + rrp + '</div>' +
+      '<div class="prime">FREE delivery tomorrow</div>';
+    slot.appendChild(el);
+  }
+
+  // Stand-in for the shop's dropdown: popover built from the <select> on first open.
+  (function () {
+    const select = document.getElementById('s-result-sort-select');
+    const button = document.getElementById('sort-button');
+    let pop = null;
+    button.addEventListener('click', () => {
+      if (pop) { pop.style.display = pop.style.display === 'none' ? '' : 'none'; return; }
+      pop = document.createElement('div');
+      pop.className = 'a-popover a-dropdown';
+      const ul = document.createElement('ul');
+      ul.setAttribute('role', 'listbox');
+      Array.from(select.options).forEach((o, i) => {
+        const li = document.createElement('li');
+        li.className = 'a-dropdown-item';
+        li.innerHTML = '<a class="a-dropdown-link' + (o.selected ? ' a-active' : '') + '" id="s-result-sort-select_' + i + '" href="#">' + o.textContent + '</a>';
+        li.firstChild.dataset.value = JSON.stringify({ stringVal: o.value });
+        ul.appendChild(li);
+      });
+      pop.appendChild(ul);
+      const box = button.closest('.a-button-dropdown');
+      pop.style.right = '0px';
+      pop.style.top = box.offsetHeight + 4 + 'px';
+      box.parentElement.appendChild(pop);
+    });
+  })();
+</script>
+<script src="../../src/unitprice.js"></script>
+<script src="../../src/content.js"></script>
+<script>
+  (function () {
+    const hover = (asin) => {
+      const b = document.querySelector('[data-asin="' + asin + '"] .ppu-badge');
+      if (b) b.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    };
+    if (shot === 1) {
+      document.getElementById('sort-button').click();
+      setTimeout(() => {
+        const a = document.querySelector('.ppu-dropdown-item a');
+        if (a) a.classList.add('hover');
+      }, 50);
+    } else {
+      window.__ppu.activate();
+      if (shot === 3 || shot === 4) {
+        // Shift the page up so the second row (where these products land) is in view, then hover.
+        // A transform rather than scrolling: the extension hides tooltips on scroll.
+        document.getElementById('search').style.transform = 'translateY(-210px)';
+        // Hover right away (headless Chrome may capture before timers run), and pin the
+        // tooltip so a resize after load can't hide it.
+        hover(shot === 3 ? 'P2' : 'P5');
+        const pin = document.createElement('style');
+        pin.textContent = '.ppu-tooltip { visibility: visible !important; }';
+        document.head.appendChild(pin);
+      }
+    }
+  })();
+</script>
+</body>
+</html>

@@ -7,13 +7,18 @@
 - Dominant-unit detection, same-family conversion, calculation from title pack size, multipacks.
 - Per-tab persistence across pages of the same search.
 - Unit tests and a local HTML fixture.
+- Styled instant tooltips; icons; Web Store package (screenshots, promo tile, listing, privacy policy).
 
 ## Next
 
-- Check against live Amazon pages (UK, US, DE) and adjust selectors if needed: built from the known
-  markup, since the dev browser couldn't open Amazon.
+- Confirmed working on amazon.co.uk (2026-12-30). Check .com and .de and adjust selectors if needed.
 - Popup to override the comparison unit (auto / count / 100 g / kg / 100 ml / l).
-- Read pack size from the "Options: 2 sizes" variant link and from the product-page "Unit count"
-  when the title has none (needs a fetch per product, so opt-in).
-- Sort across all pages (fetch the next N result pages and merge).
-- Icons and a Chrome Web Store listing.
+- Read pack size from the result card's subtitle or variant text when the title has none.
+  (Fetching product pages for "Unit count" was considered: it would need network requests, which
+  breaks the "no network requests" promise in PRIVACY.md and edges towards automated data gathering.)
+- Submit to the Chrome Web Store (package ready in `store/`, see `store/LISTING.md`).
+
+## Decided against
+
+- Fetching extra result pages in the background to sort across them: edges towards automated
+  data gathering, which Amazon's Conditions of Use prohibit. Keep to the page the user is viewing.
