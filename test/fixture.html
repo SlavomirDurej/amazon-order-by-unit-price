@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fixture: Amazon search "k2"</title>
+<!-- Simplified copy of Amazon's search-results markup, modelled on the k2 screenshot.
+     Includes a tiny stand-in for Amazon's dropdown (AUI): the popover list is built
+     from the <select> options on first open, and picking a native option "navigates". -->
+<link rel="stylesheet" href="../src/content.css">
+<style>
+  body { font-family: Arial, sans-serif; margin: 16px; }
+  .s-main-slot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .s-main-slot > div { border: 1px solid #ddd; padding: 8px; }
+  .a-offscreen { position: absolute; left: -9999px; }
+  .a-text-price [aria-hidden] { text-decoration: line-through; }
+  .ppu-unit .a-text-price [aria-hidden] { text-decoration: none; }
+  #s-result-sort-select { display: none; }
+  .a-popover { position: absolute; background: #fff; border: 1px solid #aaa; z-index: 10; }
+  .a-popover ul { list-style: none; margin: 0; padding: 4px 0; }
+  .a-popover a { display: block; padding: 4px 12px; color: #111; text-decoration: none; }
+  .a-popover a.a-active { background: #eef; }
+  #nav-log { color: #b12704; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="search">
+  <form method="get" action="/s" class="aok-inline-block" id="sort-form">
+    <span class="a-dropdown-container">
+      <label for="s-result-sort-select" class="a-native-dropdown">Sort by:</label>
+      <select name="s" id="s-result-sort-select" class="a-native-dropdown a-declarative">
+        <option value="relevanceblender" selected>Featured</option>
+        <option value="price-asc-rank">Price: Low to high</option>
+        <option value="price-desc-rank">Price: High to low</option>
+        <option value="review-rank">Avg. Customer review</option>
+        <option value="date-desc-rank">Newest arrivals</option>
+        <option value="exact-aware-popularity-rank">Best Sellers</option>
+      </select>
+      <span class="a-button a-button-dropdown a-button-small" id="a-autoid-0"><span class="a-button-inner"><span class="a-button-text" role="button" id="sort-button"><span class="a-dropdown-label">Sort by:</span> <span class="a-dropdown-prompt">Featured</span></span></span></span>
+    </span>
+  </form>
+  <div id="nav-log"></div>
+
+  <div class="s-main-slot s-result-list">
+    <div data-component-type="s-result-info-bar"><h2>Results</h2></div>
+
+    <div data-asin="A1" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2 aria-label="Sponsored Ad - Vitamin K2 MK7 200mcg 1 Year Supply - Vegan Menaquinone-7 365 Tablets"><span>Vitamin K2 MK7 200mcg 1 Year Supply - Vegan Menaquinone-7 365 Tablets</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£12.95</span><span aria-hidden="true"><span class="a-price-symbol">£</span><span class="a-price-whole">12<span class="a-price-decimal">.</span></span><span class="a-price-fraction">95</span></span></span>
+        <span class="a-size-base a-color-secondary ppu-unit">(<span class="a-price a-text-price" data-a-size="b"><span class="a-offscreen">£0.04</span><span aria-hidden="true">£0.04</span></span>/count)</span>
+      </div>
+    </div>
+
+    <div data-asin="A2" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2><span>Vitamin K2 MK7 200mcg - 1 Year Supply - 365 Vegan Tablets - 1 a Day</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£9.99</span><span aria-hidden="true">£9.99</span></span>
+        <span class="a-size-base a-color-secondary ppu-unit">(<span class="a-price a-text-price"><span class="a-offscreen">£0.03</span><span aria-hidden="true">£0.03</span></span>/count)</span>
+        RRP: <span class="a-price a-text-price"><span class="a-offscreen">£16.99</span><span aria-hidden="true">£16.99</span></span>
+      </div>
+    </div>
+
+    <div data-component-type="s-impression-logger" class="widget">A carousel widget that must stay in place</div>
+
+    <div data-asin="A3" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2><span>Vitamin K2 MK7 600mcg by NutriZing - 90 Capsules - Fermented Natto Based Vegan Vitamin K</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£16.60</span><span aria-hidden="true">£16.60</span></span>
+        <!-- no unit price shown: must be calculated from "90 Capsules" -->
+      </div>
+    </div>
+
+    <div data-asin="A4" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2><span>Pure Creatine Monohydrate Powder - 315g (90 Servings)</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£9.99</span><span aria-hidden="true">£9.99</span></span>
+        <span class="a-size-base a-color-secondary ppu-unit">(<span class="a-price a-text-price"><span class="a-offscreen">£3.17</span><span aria-hidden="true">£3.17</span></span> / 100 g)</span>
+      </div>
+    </div>
+
+    <div data-asin="A5" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2><span>EVO NUTRITION Vitamin K2 MK-7 200mcg | 365 Vegetarian and Vegan Tablets (not Capsules)</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£9.99</span><span aria-hidden="true">£9.99</span></span>
+        <span class="a-size-base a-color-secondary ppu-unit">(<span class="a-price a-text-price"><span class="a-offscreen">£2.74</span><span aria-hidden="true">£2.74</span></span>/100 count)</span>
+      </div>
+    </div>
+
+    <div data-asin="A7" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2><span>Vitamin K2 MK7 700mcg - 90 Vegan Capsules - High Strength, 90 Day Supply</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£14.28</span><span aria-hidden="true">£14.28</span></span>
+        <span class="a-size-base a-color-secondary ppu-unit">(<span class="a-price a-text-price"><span class="a-offscreen">£158.67</span><span aria-hidden="true">£158.67</span></span>/kg)</span>
+      </div>
+    </div>
+
+    <div data-asin="A6" data-component-type="s-search-result">
+      <div data-cy="title-recipe"><h2><span>Mystery K2 drops, no size given</span></h2></div>
+      <div data-cy="price-recipe">
+        <span class="a-price" data-a-size="xl"><span class="a-offscreen">£7.49</span><span aria-hidden="true">£7.49</span></span>
+      </div>
+    </div>
+
+    <div data-asin="" data-component-type="s-search-result" class="pagination">Page 1 2 3 Next</div>
+  </div>
+</div>
+
+<script>
+  // --- Minimal stand-in for Amazon's AUI dropdown ---
+  (function () {
+    const select = document.getElementById('s-result-sort-select');
+    const button = document.getElementById('sort-button');
+    let pop = null;
+    function build() {
+      pop = document.createElement('div');
+      pop.className = 'a-popover a-dropdown';
+      pop.id = 'a-popover-1';
+      const ul = document.createElement('ul');
+      ul.className = 'a-nostyle a-list-link';
+      ul.setAttribute('role', 'listbox');
+      Array.from(select.options).forEach((o, i) => {
+        const li = document.createElement('li');
+        li.className = 'a-dropdown-item';
+        const a = document.createElement('a');
+        a.className = 'a-dropdown-link' + (o.selected ? ' a-active' : '');
+        a.id = 's-result-sort-select_' + i;
+        a.dataset.value = JSON.stringify({ stringVal: o.value });
+        a.textContent = o.textContent;
+        a.href = '#';
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      pop.appendChild(ul);
+      const r = button.getBoundingClientRect();
+      pop.style.left = r.left + 'px';
+      pop.style.top = r.bottom + window.scrollY + 'px';
+      document.body.appendChild(pop);
+    }
+    button.addEventListener('click', () => {
+      if (!pop) build();
+      else pop.style.display = pop.style.display === 'none' ? '' : 'none';
+    });
+    // Bubble-phase delegated handler, like AUI's.
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('.a-popover a.a-dropdown-link');
+      if (!a) return;
+      e.preventDefault();
+      const v = JSON.parse(a.dataset.value).stringVal;
+      select.value = v;
+      pop.style.display = 'none';
+      document.getElementById('nav-log').textContent = 'Amazon would navigate: /s?k=k2&s=' + v;
+    });
+  })();
+</script>
+<script src="../src/unitprice.js"></script>
+<script src="../src/content.js"></script>
+</body>
+</html>

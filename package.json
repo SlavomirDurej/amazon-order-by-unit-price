@@ -1,0 +1,10 @@
+{
+  "name": "amazon-order-by-unit-price",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension: sort Amazon search results by price per unit",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/build.mjs"
+  }
+}

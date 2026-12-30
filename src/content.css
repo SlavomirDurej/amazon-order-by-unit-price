@@ -1,0 +1,96 @@
+.ppu-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: #e7f4e4;
+  color: #0f5132;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: default;
+}
+/* Number sits on the right; an icon, when present, stays on the left. */
+.ppu-badge strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ppu-badge[data-source="calculated"],
+.ppu-badge[data-source="converted"] {
+  background: #fff4d6;
+  color: #6b4e00;
+}
+.ppu-badge[data-source="other"] {
+  background: #eeeeee;
+  color: #555;
+}
+.ppu-icon {
+  flex: none;
+  display: block;
+  cursor: help;
+}
+.ppu-icon-warning {
+  color: #b45309;
+}
+.ppu-fallback {
+  margin: 8px 0;
+  padding: 4px 12px;
+  border: 1px solid #888c8c;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* Styled tooltip (one element on <body>, positioned by content.js) */
+.ppu-tooltip {
+  --ppu-arrow-x: 16px;
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 300px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  background: #232f3e;
+  color: #fff;
+  font: 13px/1.45 "Amazon Ember", Arial, sans-serif;
+  white-space: pre-line;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  visibility: hidden;
+}
+.ppu-tooltip.ppu-visible {
+  visibility: visible;
+}
+.ppu-tooltip::after {
+  content: "";
+  position: absolute;
+  left: var(--ppu-arrow-x);
+  top: 100%;
+  margin-left: -6px;
+  border: 6px solid transparent;
+  border-top-color: #232f3e;
+}
+.ppu-tooltip.ppu-below::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: #232f3e;
+}
+/* Coloured edge matching the badge kind */
+.ppu-tooltip[data-source="calculated"],
+.ppu-tooltip[data-source="converted"] {
+  border-left: 3px solid #f0b400;
+}
+.ppu-tooltip[data-source="other"] {
+  border-left: 3px solid #f59e0b;
+}
+.ppu-tooltip[data-source="amazon"] {
+  border-left: 3px solid #4caf50;
+}
+.ppu-badge:focus-visible {
+  outline: 2px solid #007185;
+  outline-offset: 1px;
+}
