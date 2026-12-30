@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8">
+<!-- YouTube thumbnail, 1280x720. Scene picture made in LayerShop; text and price tags drawn here. Rendered with `node thumbnail.mjs` -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@700;800&family=Schibsted+Grotesk:wght@800;900&display=block">
+<style>
+  body { margin: 0; width: 1280px; height: 720px; position: relative; overflow: hidden; }
+  #bg { position: absolute; inset: 0; width: 1280px; height: 720px; transform: scale(1.07); transform-origin: 50% 100%; }
+  h1 { position: absolute; left: 56px; top: 40px; margin: 0; font: 900 124px/.94 "Schibsted Grotesk", "Segoe UI", sans-serif; letter-spacing: -.045em; }
+  .t { position: absolute; filter: drop-shadow(0 8px 14px rgba(0,30,18,.32)); }
+  .t svg { position: absolute; inset: 0; }
+  .t b { position: absolute; top: 0; height: 100%; display: flex; align-items: center; gap: 20px; font: 900 66px/1 "Schibsted Grotesk", "Segoe UI", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+  .t i { font: 800 46px/1 Figtree, "Segoe UI", sans-serif; letter-spacing: -.02em; position: relative; top: 4px; }
+  #arrow { position: absolute; left: 0; top: 0; }
+</style>
+<body><script src="../../src/art.js"></script><script>
+const A = window.ART, yellow = '#ffdb47', deep = '#053d2a', green = '#0a6b49';
+const tag = (x, y, w, h, price, each, fill, col, hole) => `<div class="t" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${A.tag(w, h, fill, hole)}<b style="left:${h * .74}px;color:${col}">${price}<i>${each}</i></b></div>`;
+document.body.innerHTML = `<img id="bg" src="thumbnail-scene.jpg">
+<h1 style="color:#fff">This one’s<br><span style="color:${yellow}">cheaper</span></h1>
+<svg id="arrow" width="1280" height="720" fill="none" stroke="${yellow}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path d="M574 226 C606 246 646 246 682 220"/><path d="M642 204 L684 218 L668 260"/></svg>
+${tag(56, 608, 494, 96, '£4.99', '25p each', '#fff', deep, green)}
+${tag(606, 608, 496, 96, '£12.95', '4p each', yellow, deep, green)}`;
+</script></body>

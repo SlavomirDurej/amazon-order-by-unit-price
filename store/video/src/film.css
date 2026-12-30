@@ -1,0 +1,110 @@
+:root { --green: #0a6b49; --deep: #053d2a; --gold: #ffdb47; --mint: #d9f0e3; --ink: #0f1111; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: Figtree, "Segoe UI", sans-serif; color: var(--ink); }
+.sc { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.abs { position: absolute; }
+/* chevron wipe: the left edge is the point of a price tag */
+.wipe { --x: 1920px; clip-path: polygon(var(--x) 50%, calc(var(--x) + 260px) -1px, 1925px -1px, 1925px 1081px, calc(var(--x) + 260px) 1081px); }
+h1, .big { margin: 0; font: 800 112px/1 "Schibsted Grotesk", "Segoe UI", sans-serif; letter-spacing: -.035em; }
+.line { display: block; overflow: hidden; padding: .06em .08em .16em; margin: -.06em -.08em -.16em; white-space: nowrap; }
+.w { display: inline-block; }
+.pack { display: block; height: 100%; width: auto; overflow: visible; }
+
+/* price tags */
+.tag { position: absolute; }
+.tag > b { position: absolute; top: 0; height: 100%; display: flex; align-items: center; gap: .24em; font: 800 60px/1 "Schibsted Grotesk", "Segoe UI", sans-serif; letter-spacing: -.03em; white-space: nowrap; color: var(--deep); }
+.tag > b i { font: 600 .52em/1 Figtree, "Segoe UI", sans-serif; letter-spacing: -.01em; opacity: .8; }
+
+/* A */
+#A { background: var(--gold); }
+#A .floor { left: 0; right: 0; top: 796px; bottom: 0; background: #f7cb2c; }
+#A h1 { position: absolute; left: 0; right: 0; top: 92px; text-align: center; color: var(--deep); font-size: 124px; }
+.dots { position: absolute; }
+.dot { position: absolute; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: inset 0 -2px 0 #d9d2b4, 0 1px 2px rgba(80,60,0,.28); }
+.count { position: absolute; color: var(--deep); font: 800 92px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -.035em; white-space: nowrap; }
+.count span { font: 600 38px/1 Figtree, sans-serif; letter-spacing: 0; margin-left: 12px; }
+
+/* shop window */
+.win { position: absolute; background: #fff; border-radius: 20px; box-shadow: 0 3px 6px rgba(3,40,27,.12), 0 40px 90px rgba(3,40,27,.30); }
+.bar { position: absolute; left: 0; right: 0; top: 0; height: 64px; background: #eef2f0; border-radius: 20px 20px 0 0; display: flex; align-items: center; padding: 0 24px; gap: 11px; }
+.bar u { width: 15px; height: 15px; border-radius: 50%; background: #c9d3ce; }
+.bar .url { margin-left: 20px; flex: 1; max-width: 1180px; height: 40px; border-radius: 20px; background: #fff; display: flex; align-items: center; padding: 0 20px; font-size: 19px; color: #4a5552; }
+.head { position: absolute; left: 36px; right: 36px; top: 84px; height: 60px; border: 2px solid #aab4b0; border-radius: 12px; display: flex; align-items: center; padding: 0 22px; font-size: 27px; overflow: hidden; }
+.head .go { position: absolute; right: 0; top: 0; width: 78px; height: 100%; background: var(--green); display: flex; align-items: center; justify-content: center; }
+.head .ph { position: absolute; left: 22px; color: #7c8683; }
+.head .caret { width: 2px; height: 32px; background: var(--ink); margin-left: 2px; }
+.info { position: absolute; left: 0; right: 0; height: 76px; padding: 0 36px; display: flex; align-items: center; justify-content: space-between; font-size: 22px; border-bottom: 1px solid #e4e7e7; background: #fff; z-index: 3; }
+.info em { font-style: normal; color: #a8450c; font-weight: 700; }
+.sortbtn { position: relative; border: 1.5px solid #888c8c; border-radius: 10px; padding: 11px 46px 11px 18px; font-size: 22px; line-height: 28px; background: #fff; white-space: nowrap; }
+.sortbtn.abs { position: absolute; z-index: 4; }
+.sortbtn::after { content: ""; position: absolute; right: 19px; top: 18px; width: 9px; height: 9px; border: solid #333; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.sortbtn .p2 { position: absolute; left: 18px; }
+.menu { position: absolute; background: #fff; border: 1px solid #d5d9d9; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.26); padding: 8px 0; z-index: 5; transform-origin: 80% 0; }
+.menu div { position: relative; height: 52px; display: flex; align-items: center; padding: 0 26px; font-size: 24px; white-space: nowrap; }
+.menu div s { position: absolute; inset: 0; background: #d3efdf; border-left: 6px solid var(--green); text-decoration: none; opacity: 0; }
+.menu div span { position: relative; }
+.menu .new { font-weight: 700; }
+
+/* product cards */
+.card { position: absolute; background: #fff; }
+.card .img { display: flex; align-items: center; justify-content: center; background: #f5f7f6; border-radius: 8px; padding: 12px 0; }
+.card h2 { margin: 12px 0 6px; font-weight: 500; font-size: 20px; line-height: 25px; height: 50px; overflow: hidden; letter-spacing: 0; }
+.stars { display: flex; align-items: center; gap: 7px; font-size: 16px; line-height: 20px; }
+.stars span { color: #2162a1; }
+.price { display: flex; align-items: baseline; gap: 9px; height: 44px; margin-top: 2px; font-size: 18px; color: #565959; white-space: nowrap; }
+.price b { font-weight: 500; font-size: 34px; color: var(--ink); line-height: 44px; }
+.price b sup { font-size: 16px; line-height: 0; vertical-align: baseline; position: relative; top: -.72em; }
+.price .unit { padding: 1px 4px; margin-left: -4px; border-radius: 5px; }
+.none { display: inline-block; border: 2px dashed #b9542a; color: #a03f17; border-radius: 7px; padding: 1px 9px; font-weight: 600; font-size: 17px; line-height: 24px; align-self: center; }
+.badgebox { height: 0; overflow: visible; position: relative; }
+.badgebox .ppu-badge { position: absolute; left: 0; top: 0; margin: 4px 0; font-size: 20px; line-height: 26px; padding: 4px 13px; border-radius: 6px; font-family: Figtree, sans-serif; transform-origin: 100% 50%; }
+.badgebox .ppu-icon { width: 20px; height: 20px; }
+.ship { font-size: 16px; line-height: 24px; color: #333; }
+.ring { position: absolute; inset: -14px; border-radius: 18px; border: 6px solid var(--gold); opacity: 0; pointer-events: none; }
+.cursor { position: absolute; left: 0; top: 0; width: 44px; height: 56px; z-index: 50; filter: drop-shadow(0 4px 5px rgba(0,0,0,.32)); }
+.ripple { position: absolute; width: 90px; height: 90px; margin: -45px; border-radius: 50%; border: 5px solid var(--green); opacity: 0; z-index: 49; }
+.legend { position: absolute; left: 50%; bottom: 74px; display: flex; align-items: center; gap: 22px; padding: 24px 44px 25px; border-radius: 22px; font: 800 58px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -.03em; white-space: nowrap; box-shadow: 0 20px 60px rgba(3,40,27,.35); }
+
+/* B */
+#B, #E { background: var(--mint); color: var(--deep); }
+#B .copy { position: absolute; left: 110px; top: 330px; }
+#B h1 { font-size: 118px; }
+#B .ghost { color: #8a9490; border: 2.500px dashed #b4beba; margin: 6px 14px 8px; border-radius: 9px; padding: 0 12px; height: 56px; }
+
+/* C, D */
+#C { background: var(--deep); color: #fff; }
+#C .name { position: absolute; left: 860px; top: 322px; font-size: 176px; line-height: .98; }
+#C .sub { position: absolute; left: 868px; top: 700px; font-size: 54px; font-weight: 500; color: #b5dcc8; }
+.dim { position: absolute; inset: 0; background: #fff; opacity: 0; }
+
+/* E */
+#E .eq { position: absolute; left: 130px; font: 800 150px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -.04em; white-space: nowrap; display: flex; align-items: baseline; }
+#E .eq small { font: 600 54px/1 Figtree, sans-serif; letter-spacing: -.01em; margin-left: 24px; }
+#E .op { width: 128px; color: var(--green); }
+#E .rule { position: absolute; left: 130px; top: 640px; width: 690px; height: 8px; border-radius: 4px; background: var(--deep); transform-origin: 0 50%; }
+#E .card { border-radius: 24px; padding: 34px; box-shadow: 0 3px 6px rgba(3,40,27,.10), 0 40px 90px rgba(3,40,27,.24); }
+#E .card .img { padding: 22px 0; border-radius: 14px; }
+#E .card h2 { font-size: 35px; line-height: 46px; height: 46px; margin: 24px 0 36px; white-space: nowrap; overflow: visible; }
+#E .card .stars { font-size: 25px; line-height: 32px; } #E .card .stars svg { width: 150px; height: 29px; }
+#E .card .price { height: 76px; font-size: 28px; gap: 18px; } #E .card .price b { font-size: 60px; line-height: 76px; } #E .card .price b sup { font-size: 27px; }
+#E .none { font-size: 28px; line-height: 40px; padding: 1px 16px; border-radius: 10px; border-width: 3px; }
+#E .badgebox .ppu-badge { font-size: 36px; line-height: 48px; padding: 9px 22px; border-radius: 10px; margin: 6px 0; } #E .badgebox .ppu-icon { width: 36px; height: 36px; }
+#E .ship { font-size: 26px; line-height: 40px; }
+#E .mark { position: relative; } #E .mark s { position: absolute; left: -7px; right: -7px; top: 3px; bottom: 1px; background: var(--gold); border-radius: 7px; transform-origin: 0 50%; z-index: 0; } #E .mark span { position: relative; }
+.tip.ppu-tooltip { position: absolute; visibility: hidden; font: 500 31px/1.42 Figtree, sans-serif; max-width: none; padding: 20px 28px; border-radius: 13px; white-space: pre; z-index: 20; --ppu-arrow-x: 40px; transform-origin: 40px 100%; }
+.tip.ppu-tooltip::after { border-width: 12px; margin-left: -12px; }
+
+/* F */
+#F { background: var(--deep); }
+#F h1 { position: absolute; left: 110px; top: 84px; color: #fff; font-size: 108px; }
+#F .card .img { padding: 20px 0; } #F .card h2 { font-size: 23px; line-height: 29px; height: 58px; }
+#F .price b { font-size: 40px; } #F .price { font-size: 23px; height: 52px; } #F .badgebox .ppu-badge { font-size: 26px; line-height: 34px; padding: 6px 15px; } #F .badgebox .ppu-icon { width: 26px; height: 26px; }
+#F .ship { font-size: 18px; line-height: 28px; } #F .stars { font-size: 18px; }
+
+/* G, H */
+#G { background: var(--gold); }
+#H { background: var(--green); color: #fff; }
+#H .name { position: absolute; left: 116px; top: 330px; font-size: 114px; } #H #h2 .w { color: #a9dcc3; }
+#H .cta { position: absolute; left: 120px; top: 700px; background: var(--gold); color: var(--deep); font: 800 48px/1 "Schibsted Grotesk", sans-serif; letter-spacing: -.02em; padding: 28px 46px 30px; border-radius: 20px; white-space: nowrap; }
+#H .foot { position: absolute; left: 120px; bottom: 52px; font-size: 23px; color: #c0e4d2; white-space: nowrap; }

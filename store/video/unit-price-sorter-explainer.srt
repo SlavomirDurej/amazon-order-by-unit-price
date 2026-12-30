@@ -1,0 +1,132 @@
+1
+00:00:00,980 --> 00:00:02,800
+Which one's the better buy?
+
+2
+00:00:02,820 --> 00:00:05,880
+This bottle is £4.99.
+
+3
+00:00:05,900 --> 00:00:08,870
+This pack is £12.95.
+
+4
+00:00:08,900 --> 00:00:10,030
+Easy, right?
+
+5
+00:00:10,450 --> 00:00:11,470
+Look again.
+
+6
+00:00:11,490 --> 00:00:13,470
+The bottle has 20 tablets.
+
+7
+00:00:13,490 --> 00:00:16,030
+The pack has 365.
+
+8
+00:00:16,050 --> 00:00:18,950
+So the cheap one costs 25p a tablet...
+
+9
+00:00:18,970 --> 00:00:19,990
+and the other one?
+
+10
+00:00:20,010 --> 00:00:21,207
+Just 4p.
+
+11
+00:00:22,220 --> 00:00:24,280
+Amazon lets you sort by price.
+
+12
+00:00:24,300 --> 00:00:26,320
+But not by price per unit.
+
+13
+00:00:26,340 --> 00:00:29,310
+And some products don't show a unit price at all.
+
+14
+00:00:29,720 --> 00:00:31,820
+Unit Price Sorter fixes that.
+
+15
+00:00:31,840 --> 00:00:34,050
+It's a free extension for Chrome.
+
+16
+00:00:34,780 --> 00:00:37,320
+Search for anything, the way you always do.
+
+17
+00:00:37,340 --> 00:00:40,519
+Open the Sort by menu, and choose Price per unit,
+
+18
+00:00:40,540 --> 00:00:41,750
+low to high.
+
+19
+00:00:42,480 --> 00:00:45,770
+And just like that, the best value comes first.
+
+20
+00:00:46,287 --> 00:00:48,919
+Every product gets a clear unit price.
+
+21
+00:00:48,940 --> 00:00:50,480
+Green is Amazon's own.
+
+22
+00:00:50,500 --> 00:00:53,630
+Amber means it was converted, or worked out for you.
+
+23
+00:00:54,160 --> 00:00:58,540
+This one had no unit price, so the extension read the pack size in the title,
+
+24
+00:00:58,560 --> 00:00:59,930
+and did the maths.
+
+25
+00:01:00,100 --> 00:01:02,710
+Hover over it, and you'll see exactly how.
+
+26
+00:01:04,427 --> 00:01:06,300
+It's great for groceries, too.
+
+27
+00:01:06,320 --> 00:01:10,690
+Kilos and grams become one unit, so you can compare at a glance.
+
+28
+00:01:10,780 --> 00:01:13,480
+And if something can't be compared, it's marked in grey,
+
+29
+00:01:13,500 --> 00:01:14,910
+and moved to the end.
+
+30
+00:01:15,527 --> 00:01:17,680
+There's no account, and no tracking.
+
+31
+00:01:17,700 --> 00:01:19,870
+Everything happens in your browser.
+
+32
+00:01:20,380 --> 00:01:22,440
+Unit Price Sorter for Amazon.
+
+33
+00:01:22,460 --> 00:01:26,020
+Add it to Chrome, and see what things really cost.
+

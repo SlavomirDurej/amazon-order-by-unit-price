@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit Price Sorter explainer</title>
+<!-- The explainer film, 1920x1080. window.seek(t) draws the frame at t seconds.
+     Word times come from timing.js, so visuals follow the voice. The real extension
+     (../../../src) sorts the mock products; its order, badges and tooltips are what is shown.
+     Open film.html?play to preview without sound; render.mjs makes the video. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500;700;800;900&display=block">
+<link rel="stylesheet" href="../../../src/content.css">
+<link rel="stylesheet" href="film.css">
+</head>
+<body>
+<div id="stage"></div>
+<!-- just enough of a results page for the extension to start; removed before the first frame -->
+<div id="boot" hidden><form><span class="a-dropdown-container"><select id="s-result-sort-select" name="s"><option value="x" selected>Featured</option></select><span class="a-dropdown-prompt">Featured</span></span></form><div class="s-main-slot"></div></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="../../src/art.js"></script>
+<script src="timing.js"></script>
+<script src="products.js"></script>
+<script src="../../../src/unitprice.js"></script>
+<script src="../../../src/content.js"></script>
+<script src="film.js"></script>
+</body>
+</html>

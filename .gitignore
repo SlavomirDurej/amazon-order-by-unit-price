@@ -3,3 +3,8 @@ node_modules/
 .env*.local
 .claude/
 store/src/icon-*512.png
+store/video/build/
+# the finished film is on YouTube; the generated audio stays local
+store/video/*.mp4
+store/video/src/audio/takes/
+store/video/src/audio/*.wav

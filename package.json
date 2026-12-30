@@ -6,6 +6,7 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "build": "node scripts/build.mjs",
+    "video": "cd store/video/src && python timing.py && node render.mjs video && python mix.py",
     "assets": "node scripts/render-store-assets.mjs"
   }
 }
